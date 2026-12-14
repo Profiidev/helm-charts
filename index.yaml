@@ -3,6 +3,17 @@ entries:
   auto-clean-bot:
   - apiVersion: v2
     appVersion: 0.1.1
+    created: "2026-12-14T09:36:30.694259614Z"
+    description: A Bot to automatically clean discord messages after a certain time
+      from channels.
+    digest: 6cc6665ebe0d3dd67cba3a5c411316fa833470932142f893363cd4363d0bd628
+    name: auto-clean-bot
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/auto-clean-bot-0.1.5/auto-clean-bot-0.1.5.tgz
+    version: 0.1.5
+  - apiVersion: v2
+    appVersion: 0.1.1
     created: "2026-05-29T16:13:08.32676529Z"
     description: A Bot to automatically clean discord messages after a certain time
       from channels.
@@ -125,6 +136,16 @@ entries:
   forgejo-runner-s3-cache:
   - apiVersion: v2
     appVersion: 0.1.0
+    created: "2026-12-14T09:36:30.887014498Z"
+    description: S3 cache for forgejo runners
+    digest: 0333b4d1c217c8f90565567ccdaed863039ac1d3c425c9c627d5153a52733820
+    name: forgejo-runner-s3-cache
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/forgejo-runner-s3-cache-0.1.3/forgejo-runner-s3-cache-0.1.3.tgz
+    version: 0.1.3
+  - apiVersion: v2
+    appVersion: 0.1.0
     created: "2026-06-01T11:38:46.333367245Z"
     description: S3 cache for forgejo runners
     digest: 1e84fbbbccebcb0133ee44c13a03bef5ae2c30a7a0179c74a855c3175422ea12
@@ -212,6 +233,16 @@ entries:
     - https://github.com/Profiidev/helm-charts/releases/download/garage-0.9.3/garage-0.9.3.tgz
     version: 0.9.3
   gluon:
+  - apiVersion: v2
+    appVersion: 0.1.3
+    created: "2026-12-14T09:36:31.085956179Z"
+    description: GitHub App token broker (OIDC to scoped installation tokens)
+    digest: 8fcf9314e0aa56a24660eab8b682d0e4d0ecf0b2157473ccc0a15c6d626e057f
+    name: gluon
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/gluon-0.1.5/gluon-0.1.5.tgz
+    version: 0.1.5
   - apiVersion: v2
     appVersion: 0.1.3
     created: "2026-12-08T09:42:31.741835192Z"
@@ -348,6 +379,16 @@ entries:
     - https://github.com/Profiidev/helm-charts/releases/download/headscale-0.1.0/headscale-0.1.0.tgz
     version: 0.1.0
   hibernation:
+  - apiVersion: v2
+    appVersion: 0.4.8
+    created: "2026-12-14T09:36:31.286692295Z"
+    description: A Nix Binary Cache
+    digest: e39c226ed97492e7e868c0601c523d4832b9dfcd8a5a16608f13f46201336876
+    name: hibernation
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/hibernation-0.3.19/hibernation-0.3.19.tgz
+    version: 0.3.19
   - apiVersion: v2
     appVersion: 0.4.8
     created: "2026-11-30T09:00:56.005136687Z"
@@ -721,6 +762,18 @@ entries:
   hydra:
   - apiVersion: v2
     appVersion: 0.1.0
+    created: "2026-12-14T09:36:31.514716234Z"
+    description: NixOS Hydra continuous build system
+    digest: d893b25918f383215d393fff8d155133702ba42c6d5e5757af488fa1d3b18649
+    name: hydra
+    sources:
+    - https://github.com/Profiidev/hydra-docker
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/hydra-0.1.1/hydra-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 0.1.0
     created: "2026-10-10T08:10:09.095885511Z"
     description: NixOS Hydra continuous build system
     digest: 5ae5cc8e1916955b78fc728b4e3b8dd1aed2d4e69c20ae86a8ff593d4c350437
@@ -732,6 +785,16 @@ entries:
     - https://github.com/Profiidev/helm-charts/releases/download/hydra-0.1.0/hydra-0.1.0.tgz
     version: 0.1.0
   ichtrackdich:
+  - apiVersion: v2
+    appVersion: 0.0.8
+    created: "2026-12-14T09:36:31.734061343Z"
+    description: ichtrackdich
+    digest: 80da06f1bcce266c24bdaa2b8056ba5d0935f97fc090b10d02e5199b24aa7d04
+    name: ichtrackdich
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/ichtrackdich-0.1.9/ichtrackdich-0.1.9.tgz
+    version: 0.1.9
   - apiVersion: v2
     appVersion: 0.0.8
     created: "2026-07-02T07:00:38.388409284Z"
@@ -823,6 +886,16 @@ entries:
     - https://github.com/Profiidev/helm-charts/releases/download/ichtrackdich-0.1.0/ichtrackdich-0.1.0.tgz
     version: 0.1.0
   ichwilldich-sep:
+  - apiVersion: v2
+    appVersion: 0.1.3
+    created: "2026-12-14T09:36:31.927616052Z"
+    description: idk why
+    digest: 2e167253f60071d55f6c54529111975efe8b3c42726f67a14a1ca1cb5b7fa906
+    name: ichwilldich-sep
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/ichwilldich-sep-0.1.9/ichwilldich-sep-0.1.9.tgz
+    version: 0.1.9
   - apiVersion: v2
     appVersion: 0.1.3
     created: "2026-06-18T16:54:54.543835759Z"
@@ -966,6 +1039,16 @@ entries:
     - https://github.com/Profiidev/helm-charts/releases/download/kubevirt-crd-1.8.2/kubevirt-crd-1.8.2.tgz
     version: 1.8.2
   positron:
+  - apiVersion: v2
+    appVersion: 0.3.8
+    created: "2026-12-14T09:36:32.127261522Z"
+    description: A Personal Website.
+    digest: a5e698bcbcccbdcac8dccca0ab368c22a2297b96b27ff75fe78f2444261b470a
+    name: positron
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/positron-0.2.32/positron-0.2.32.tgz
+    version: 0.2.32
   - apiVersion: v2
     appVersion: 0.3.8
     created: "2026-11-28T13:41:03.594231333Z"
@@ -1574,6 +1657,19 @@ entries:
     version: v0.1.12
   - apiVersion: v2
     appVersion: 0.1.1
+    created: "2026-12-14T09:36:32.317518903Z"
+    description: Automatic unseal for HashiCorp Vault.
+    digest: 58a867ade05c88e8ff404b932b1a5321c87d87754c7f766530af189741bfd276
+    maintainers:
+    - email: mail@profidev.io
+      name: ProfiDev
+    name: vault-auto-unseal
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-0.1.4/vault-auto-unseal-0.1.4.tgz
+    version: 0.1.4
+  - apiVersion: v2
+    appVersion: 0.1.1
     created: "2026-04-27T08:57:43.076637041Z"
     description: Automatic unseal for HashiCorp Vault.
     digest: ecf64cf53c2b815beaea2808e53e827b4b9cd2e0ee151e7164151c8df151c0e6
@@ -1635,4 +1731,4 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-v0.1.0/vault-auto-unseal-v0.1.0.tgz
     version: v0.1.0
-generated: "2026-12-08T09:42:31.742833318Z"
+generated: "2026-12-14T09:36:32.317830236Z"
