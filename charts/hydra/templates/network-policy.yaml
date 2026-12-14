@@ -1,48 +1,57 @@
 {{- if .Values.networkPolicy.enabled }}
 ---
-apiVersion: crd.projectcalico.org/v1
-kind: NetworkPolicy
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
 metadata:
   name: {{ .Chart.Name }}-ingress
   namespace: {{ .Release.Namespace }}
 spec:
-  order: {{ .Values.networkPolicy.order }}
-  selector: app == '{{ .Chart.Name }}'
-  types:
-    - Ingress
-    - Egress
+  endpointSelector:
+    matchLabels:
+      app: {{ .Chart.Name }}
   ingress:
-    - action: Allow
-      protocol: TCP
-      source:
-        namespaceSelector: {{ .Values.networkPolicy.ingressFrom.namespaceSelector }}
-        selector: {{ .Values.networkPolicy.ingressFrom.selector }}
-      destination:
-        ports:
-          - 3000
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: {{ .Values.networkPolicy.ingressFrom.namespace }}
+            {{- with .Values.networkPolicy.ingressFrom.podLabels }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+      toPorts:
+        - ports:
+            - port: "3000"
+              protocol: TCP
   egress:
-    - action: Allow
-      protocol: UDP
-      destination:
-        ports:
-          - 53
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
     {{- with .Values.networkPolicy.internalPorts }}
-    - action: Allow
-      protocol: TCP
-      destination:
-        ports:
-          {{- toYaml . | nindent 10 }}
+    - toEntities:
+        - cluster
+      toPorts:
+        - ports:
+            {{- range . }}
+            - port: {{ . | quote }}
+              protocol: TCP
+            {{- end }}
     {{- end }}
     {{- with .Values.networkPolicy.externalPorts }}
-    - action: Allow
-      protocol: TCP
-      destination:
-        notNets:
-          - 10.0.0.0/8
-          - 172.16.0.0/12
-          - 192.168.0.0/16
-        ports:
-          {{- toYaml . | nindent 10 }}
+    - toCIDRSet:
+        - cidr: 0.0.0.0/0
+          except:
+            - 10.0.0.0/8
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+      toPorts:
+        - ports:
+            {{- range . }}
+            - port: {{ . | quote }}
+              protocol: TCP
+            {{- end }}
     {{- end }}
     {{- with .Values.networkPolicy.extraEgress }}
     {{- toYaml . | nindent 4 }}

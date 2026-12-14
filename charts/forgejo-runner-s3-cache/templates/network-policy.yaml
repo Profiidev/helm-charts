@@ -1,33 +1,36 @@
 ---
 {{- if .Values.ingress.enabled }}
-apiVersion: crd.projectcalico.org/v1
-kind: NetworkPolicy
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
 metadata:
   name: {{ .Chart.Name }}-ingress
   namespace: {{ .Release.Namespace }}
 spec:
-  order: 10
-  selector: app == '{{ .Chart.Name }}'
-  types:
-    - Ingress
-    - Egress
+  endpointSelector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+  # additive allows; isolation comes from the cluster-wide default-deny
+  enableDefaultDeny:
+    ingress: false
+    egress: false
   ingress:
-    - action: Allow
-      protocol: TCP
-      source:
-        namespaceSelector: kubernetes.io/metadata.name == 'kube-system'
-        selector: app.kubernetes.io/name == 'rke2-ingress-nginx'
-      destination:
-        ports:
-          - 8000
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            app.kubernetes.io/name: rke2-traefik
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
   egress:
-    - action: Allow
-      protocol: TCP
-      destination:
-        notNets:
-          - 10.0.0.0/8
-          - 172.16.0.0/12
-          - 192.168.0.0/16
-        ports:
-          - 443
+    - toCIDRSet:
+        - cidr: 0.0.0.0/0
+          except:
+            - 10.0.0.0/8
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
 {{- end }}
