@@ -26,6 +26,11 @@ ingress:
         - "*.profi.dev"
       secretName: cloudflare-cert
 
+# Controller for the positron.profidev.io custom resources (OAuth clients, groups, ...).
+# Everyone who may write these resources in any namespace can become admin of Positron.
+k8s:
+  enabled: false
+
 metrics:
   enabled: false
   serviceMonitor:

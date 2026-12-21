@@ -32,3 +32,7 @@ spec:
         - ports:
             - port: "443"
               protocol: TCP
+    {{- if .Values.k8s.enabled }}
+    - toEntities:
+        - kube-apiserver
+    {{- end }}

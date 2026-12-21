@@ -28,6 +28,9 @@ spec:
           envFrom:
             - secretRef:
                 name: {{ .Chart.Name }}
+            {{- with .Values.extraEnvFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- if .Values.metrics.enabled }}
           env:
             - name: METRICS_ENABLED
