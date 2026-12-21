@@ -4,6 +4,8 @@ secret:
 
 bot:
   replicaCount: 1
+  # Additional env sources, they override the keys of the secret above
+  extraEnvFrom: []
   extraVolumes: []
   extraVolumeMounts: []
 
