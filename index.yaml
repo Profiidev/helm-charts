@@ -381,6 +381,16 @@ entries:
   hibernation:
   - apiVersion: v2
     appVersion: 0.4.8
+    created: "2026-12-21T14:11:25.617445051Z"
+    description: A Nix Binary Cache
+    digest: 324559df8d79371db978f5b34bf5bb08ce5dec47c5c37c720ca0c8aabed9b91b
+    name: hibernation
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/hibernation-0.3.20/hibernation-0.3.20.tgz
+    version: 0.3.20
+  - apiVersion: v2
+    appVersion: 0.4.8
     created: "2026-12-14T09:36:31.286692295Z"
     description: A Nix Binary Cache
     digest: e39c226ed97492e7e868c0601c523d4832b9dfcd8a5a16608f13f46201336876
@@ -1039,6 +1049,16 @@ entries:
     - https://github.com/Profiidev/helm-charts/releases/download/kubevirt-crd-1.8.2/kubevirt-crd-1.8.2.tgz
     version: 1.8.2
   positron:
+  - apiVersion: v2
+    appVersion: 0.4.0
+    created: "2026-12-21T14:11:25.822705978Z"
+    description: A Personal Website.
+    digest: 899e4fbea819fa480f962637ef9717593b63f6727eef65cdfa69c1aa255897a4
+    name: positron
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/positron-0.2.34/positron-0.2.34.tgz
+    version: 0.2.34
   - apiVersion: v2
     appVersion: 0.4.0
     created: "2026-12-21T14:04:14.004928989Z"
@@ -1741,4 +1761,4 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-v0.1.0/vault-auto-unseal-v0.1.0.tgz
     version: v0.1.0
-generated: "2026-12-21T14:04:14.005241252Z"
+generated: "2026-12-21T14:11:25.823913895Z"
