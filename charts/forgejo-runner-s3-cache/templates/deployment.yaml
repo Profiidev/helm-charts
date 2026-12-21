@@ -28,6 +28,9 @@ spec:
           envFrom:
             - secretRef:
                 name: {{ .Chart.Name }}
+            {{- with .Values.extraEnvFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           image: ghcr.io/profiidev/{{ .Chart.Name }}/proxy:v{{ .Chart.AppVersion }}
           imagePullPolicy: Always
           name: {{ .Chart.Name }}
