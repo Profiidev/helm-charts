@@ -15,6 +15,9 @@ spec:
   template:
     metadata:
       annotations:
+        {{- if .Values.config }}
+        checksum/env-config: {{ include (print $.Template.BasePath "/env-configmap.yaml") . | sha256sum }}
+        {{- end }}
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
         checksum/hydra-config: {{ include (print $.Template.BasePath "/external-secret.yaml") . | sha256sum }}
       labels:
@@ -42,6 +45,10 @@ spec:
           image: {{ .Values.image.repository }}:{{ .Values.image.tag | default (printf "v%s" .Chart.AppVersion) }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
+            {{- if .Values.config }}
+            - configMapRef:
+                name: {{ .Chart.Name }}-config
+            {{- end }}
             - secretRef:
                 name: {{ .Chart.Name }}
           env:

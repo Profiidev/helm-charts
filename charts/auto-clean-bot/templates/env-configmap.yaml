@@ -1,0 +1,11 @@
+{{- with .Values.bot.config }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $.Chart.Name }}-bot-config
+  namespace: {{ $.Release.Namespace }}
+data:
+  {{- range $key, $value := . }}
+  {{ $key }}: {{ $value | toString | quote }}
+  {{- end }}
+{{- end }}
