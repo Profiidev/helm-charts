@@ -17,6 +17,10 @@ spec:
       maxUnavailable: 0
   template:
     metadata:
+      {{- if .Values.bot.config }}
+      annotations:
+        checksum/env-config: {{ include (print $.Template.BasePath "/env-configmap.yaml") . | sha256sum }}
+      {{- end }}
       labels:
         app: {{ .Chart.Name }}-bot
         {{- with .Values.bot.podLabels }}
@@ -26,6 +30,10 @@ spec:
       containers:
         - tty: true
           envFrom:
+            {{- if .Values.bot.config }}
+            - configMapRef:
+                name: {{ .Chart.Name }}-bot-config
+            {{- end }}
             - secretRef:
                 name: {{ .Chart.Name }}-bot
             {{- with .Values.bot.extraEnvFrom }}

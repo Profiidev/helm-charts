@@ -3,6 +3,8 @@ secret:
   path: apps/auto-clean-bot
 
 bot:
+  # Plain, non-secret env vars (KEY: value), rendered into a ConfigMap; keys of the secret override them
+  config: {}
   replicaCount: 1
   # Additional env sources, they override the keys of the secret above
   extraEnvFrom: []

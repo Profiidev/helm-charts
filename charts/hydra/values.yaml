@@ -115,6 +115,9 @@ startupProbe:
   periodSeconds: 5
   failureThreshold: 120
 
+# Plain, non-secret env vars (KEY: value), rendered into a ConfigMap; keys of the secret override them
+config: {}
+
 podLabels: {}
 nodeSelector: {}
 tolerations: []
