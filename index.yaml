@@ -146,6 +146,16 @@ entries:
     version: 0.1.0
   forgejo-runner-s3-cache:
   - apiVersion: v2
+    appVersion: 0.1.1
+    created: "2026-12-21T19:56:27.431503212Z"
+    description: S3 cache for forgejo runners
+    digest: f3aed4307be82321f0a2259aa6e7520b01bcc9a7fa8ffc5b1aa4a54199822d8a
+    name: forgejo-runner-s3-cache
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/forgejo-runner-s3-cache-0.1.5/forgejo-runner-s3-cache-0.1.5.tgz
+    version: 0.1.5
+  - apiVersion: v2
     appVersion: 0.1.0
     created: "2026-12-21T16:20:54.795110629Z"
     description: S3 cache for forgejo runners
@@ -1815,4 +1825,4 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-v0.1.0/vault-auto-unseal-v0.1.0.tgz
     version: v0.1.0
-generated: "2026-12-21T19:41:19.351476661Z"
+generated: "2026-12-21T19:56:27.431801868Z"
