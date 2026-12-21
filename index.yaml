@@ -3,6 +3,17 @@ entries:
   auto-clean-bot:
   - apiVersion: v2
     appVersion: 0.1.2
+    created: "2026-12-21T20:15:13.171714893Z"
+    description: A Bot to automatically clean discord messages after a certain time
+      from channels.
+    digest: 7aca98b0c2e88e24796666df7c6bc7eb3920d143dad4ed02cc107aeeaa82c754
+    name: auto-clean-bot
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/auto-clean-bot-0.1.7/auto-clean-bot-0.1.7.tgz
+    version: 0.1.7
+  - apiVersion: v2
+    appVersion: 0.1.2
     created: "2026-12-21T19:41:19.351303666Z"
     description: A Bot to automatically clean discord messages after a certain time
       from channels.
@@ -412,6 +423,16 @@ entries:
   hibernation:
   - apiVersion: v2
     appVersion: 0.4.8
+    created: "2026-12-21T20:15:13.3506568Z"
+    description: A Nix Binary Cache
+    digest: bd7d2c1e65e7aaedfc7b81c34b4ca92b990f9708d1dd7380da043593dac3c059
+    name: hibernation
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/hibernation-0.3.21/hibernation-0.3.21.tgz
+    version: 0.3.21
+  - apiVersion: v2
+    appVersion: 0.4.8
     created: "2026-12-21T14:11:25.617445051Z"
     description: A Nix Binary Cache
     digest: 324559df8d79371db978f5b34bf5bb08ce5dec47c5c37c720ca0c8aabed9b91b
@@ -803,6 +824,18 @@ entries:
   hydra:
   - apiVersion: v2
     appVersion: 0.1.0
+    created: "2026-12-21T20:15:13.532022581Z"
+    description: NixOS Hydra continuous build system
+    digest: d7fb8dad6d71ae64289d2e654262885aee7b68ea7c1848743bd5826052935b0f
+    name: hydra
+    sources:
+    - https://github.com/Profiidev/hydra-docker
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/hydra-0.1.2/hydra-0.1.2.tgz
+    version: 0.1.2
+  - apiVersion: v2
+    appVersion: 0.1.0
     created: "2026-12-14T09:36:31.514716234Z"
     description: NixOS Hydra continuous build system
     digest: d893b25918f383215d393fff8d155133702ba42c6d5e5757af488fa1d3b18649
@@ -826,6 +859,16 @@ entries:
     - https://github.com/Profiidev/helm-charts/releases/download/hydra-0.1.0/hydra-0.1.0.tgz
     version: 0.1.0
   ichtrackdich:
+  - apiVersion: v2
+    appVersion: 0.0.8
+    created: "2026-12-21T20:15:13.752646456Z"
+    description: ichtrackdich
+    digest: bf075424afcca61e9f38861889aa35950f2a60b70f79ec9c32f8375ae4393307
+    name: ichtrackdich
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/ichtrackdich-0.1.10/ichtrackdich-0.1.10.tgz
+    version: 0.1.10
   - apiVersion: v2
     appVersion: 0.0.8
     created: "2026-12-14T09:36:31.734061343Z"
@@ -927,6 +970,16 @@ entries:
     - https://github.com/Profiidev/helm-charts/releases/download/ichtrackdich-0.1.0/ichtrackdich-0.1.0.tgz
     version: 0.1.0
   ichwilldich-sep:
+  - apiVersion: v2
+    appVersion: 0.1.3
+    created: "2026-12-21T20:15:14.051942554Z"
+    description: idk why
+    digest: c32b4d9f677575c82eefd60b83eb38f91702950612a7d201bf69a097def2635d
+    name: ichwilldich-sep
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/ichwilldich-sep-0.1.10/ichwilldich-sep-0.1.10.tgz
+    version: 0.1.10
   - apiVersion: v2
     appVersion: 0.1.3
     created: "2026-12-14T09:36:31.927616052Z"
@@ -1080,6 +1133,16 @@ entries:
     - https://github.com/Profiidev/helm-charts/releases/download/kubevirt-crd-1.8.2/kubevirt-crd-1.8.2.tgz
     version: 1.8.2
   positron:
+  - apiVersion: v2
+    appVersion: 0.4.1
+    created: "2026-12-21T20:15:14.297764488Z"
+    description: A Personal Website.
+    digest: cd465c53ad2fdd9a056223a63d47ebecb0e782af380117e9721ee245ca3474fe
+    name: positron
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/positron-0.2.37/positron-0.2.37.tgz
+    version: 0.2.37
   - apiVersion: v2
     appVersion: 0.4.1
     created: "2026-12-21T17:03:12.023874583Z"
@@ -1825,4 +1888,4 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-v0.1.0/vault-auto-unseal-v0.1.0.tgz
     version: v0.1.0
-generated: "2026-12-21T19:56:27.431801868Z"
+generated: "2026-12-21T20:15:14.298354293Z"
