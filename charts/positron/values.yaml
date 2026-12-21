@@ -2,6 +2,9 @@ secret:
   storeName: cluster-secret-store
   path: apps/positron
 
+# Additional env sources, they override the keys of the secret above
+extraEnvFrom: []
+
 extraVolumes:
   - name: cluster-ca-cert
     secret:
