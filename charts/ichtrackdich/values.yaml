@@ -3,16 +3,7 @@ secret:
   path: apps/ichtrackdich
   pull: inf-git
 
-extraVolumes:
-  - name: cluster-ca-cert
-    secret:
-      defaultMode: 420
-      secretName: cluster-ca-cert
-extraVolumeMounts:
-  - mountPath: /etc/ssl/certs/e11529a0.0
-    subPath: e11529a0.0
-    name: cluster-ca-cert
-    readOnly: true
+extraVolumes: []
 
 podLabels: {}
 
