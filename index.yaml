@@ -136,6 +136,16 @@ entries:
   forgejo-runner-s3-cache:
   - apiVersion: v2
     appVersion: 0.1.0
+    created: "2026-12-21T16:20:54.795110629Z"
+    description: S3 cache for forgejo runners
+    digest: 461ef3993bc9b102ad29745b690be5fe9122061c26d0734cd7a5205995f8fbe7
+    name: forgejo-runner-s3-cache
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/forgejo-runner-s3-cache-0.1.4/forgejo-runner-s3-cache-0.1.4.tgz
+    version: 0.1.4
+  - apiVersion: v2
+    appVersion: 0.1.0
     created: "2026-12-14T09:36:30.887014498Z"
     description: S3 cache for forgejo runners
     digest: 0333b4d1c217c8f90565567ccdaed863039ac1d3c425c9c627d5153a52733820
@@ -1051,6 +1061,16 @@ entries:
   positron:
   - apiVersion: v2
     appVersion: 0.4.0
+    created: "2026-12-21T16:20:55.012337419Z"
+    description: A Personal Website.
+    digest: 603e05b14dee0aff561da303006b9d01250729755da5f17a5aa1a1b52e9e3bcf
+    name: positron
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/positron-0.2.35/positron-0.2.35.tgz
+    version: 0.2.35
+  - apiVersion: v2
+    appVersion: 0.4.0
     created: "2026-12-21T14:11:25.822705978Z"
     description: A Personal Website.
     digest: 899e4fbea819fa480f962637ef9717593b63f6727eef65cdfa69c1aa255897a4
@@ -1761,4 +1781,4 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-v0.1.0/vault-auto-unseal-v0.1.0.tgz
     version: v0.1.0
-generated: "2026-12-21T14:11:25.823913895Z"
+generated: "2026-12-21T16:20:55.012576674Z"
