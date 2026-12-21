@@ -3,6 +3,17 @@ entries:
   auto-clean-bot:
   - apiVersion: v2
     appVersion: 0.1.2
+    created: "2026-12-21T21:15:21.122854149Z"
+    description: A Bot to automatically clean discord messages after a certain time
+      from channels.
+    digest: e1355887e9300257da76ca15aaa7a42c9693fada727d77e6ca9dbb959fbfea5f
+    name: auto-clean-bot
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/auto-clean-bot-0.1.8/auto-clean-bot-0.1.8.tgz
+    version: 0.1.8
+  - apiVersion: v2
+    appVersion: 0.1.2
     created: "2026-12-21T20:15:13.171714893Z"
     description: A Bot to automatically clean discord messages after a certain time
       from channels.
@@ -1888,4 +1899,4 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-v0.1.0/vault-auto-unseal-v0.1.0.tgz
     version: v0.1.0
-generated: "2026-12-21T20:15:14.298354293Z"
+generated: "2026-12-21T21:15:21.123149456Z"
