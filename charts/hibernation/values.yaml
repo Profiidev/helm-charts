@@ -13,6 +13,9 @@ extraVolumeMounts:
     name: cluster-ca-cert
     readOnly: true
 
+# Additional env sources, they override the keys of the secret above
+extraEnvFrom: []
+
 podLabels: {}
 
 replicaCount: 1

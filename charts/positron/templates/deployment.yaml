@@ -23,19 +23,28 @@ spec:
         {{- toYaml . | nindent 8 }}
         {{- end }}
     spec:
+      {{- if .Values.k8s.enabled }}
+      serviceAccountName: {{ .Chart.Name }}
+      {{- end }}
       containers:
         - tty: true
           envFrom:
             - secretRef:
                 name: {{ .Chart.Name }}
-          {{- if .Values.metrics.enabled }}
+          {{- if or .Values.metrics.enabled .Values.k8s.enabled }}
           env:
+            {{- if .Values.k8s.enabled }}
+            - name: K8S_ENABLED
+              value: "true"
+            {{- end }}
+            {{- if .Values.metrics.enabled }}
             - name: METRICS_ENABLED
               value: "true"
             - name: METRICS_PORT
               value: "8080"
             - name: METRICS_NAME
               value: "positron"
+            {{- end }}
           {{- end }}
           image: ghcr.io/profiidev/positron/{{ .Chart.Name }}:v{{ .Chart.AppVersion }}
           imagePullPolicy: Always
