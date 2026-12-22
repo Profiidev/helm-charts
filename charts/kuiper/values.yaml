@@ -25,7 +25,6 @@ ingress:
 # The operator for the kuiper.profidev.io resources. Kuiper creates and deletes namespaces,
 # workloads and secrets of apps in the whole cluster, so its admins can control every namespace.
 k8s:
-  enabled: true
   # Registries reached via plain HTTP, comma separated
   insecureRegistries: ""
   # Namespace of all apps; Kuiper gets workload and secret rights only there

@@ -1,5 +1,4 @@
-{{- if .Values.k8s.enabled }}
-# Installs the CRDs of the running version. A separate account, so that Positron itself can not change CRDs.
+# Installs the CRDs of the running version. A separate account, so that Kuiper itself can not change CRDs.
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -77,4 +76,3 @@ spec:
         - name: crds
           image: ghcr.io/profiidev/kuiper/{{ .Chart.Name }}:v{{ .Chart.AppVersion }}
           args: ["crds", "--apply"]
-{{- end }}
