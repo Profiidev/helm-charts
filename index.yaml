@@ -1206,6 +1206,17 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/kubevirt-crd-1.8.2/kubevirt-crd-1.8.2.tgz
     version: 1.8.2
+  kuiper:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-22T22:12:53.272131997Z"
+    description: Runs containers on Kubernetes and exposes them via HTTPS.
+    digest: 4b10fea6969cc705c444375d59f8dcc5501fb14512d78f52d56a3cc1f6858b63
+    name: kuiper
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/kuiper-0.1.0/kuiper-0.1.0.tgz
+    version: 0.1.0
   positron:
   - apiVersion: v2
     appVersion: 0.4.2
@@ -1982,4 +1993,4 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-v0.1.0/vault-auto-unseal-v0.1.0.tgz
     version: v0.1.0
-generated: "2026-12-22T20:51:01.342183809Z"
+generated: "2026-12-22T22:12:53.27240689Z"
