@@ -13,7 +13,7 @@ metadata:
   name: {{ $apps }}
 {{- end }}
 ---
-# Cluster wide Kuiper only reads its providers and the installed CRDs
+# Cluster wide Kuiper only reads its providers, the installed CRDs and storage classes
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -45,6 +45,10 @@ rules:
   - apiGroups: ["apiextensions.k8s.io"]
     resources: ["customresourcedefinitions"]
     verbs: ["get", "list", "watch"]
+  # the app form offers the storage classes of the cluster for volumes
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    verbs: ["get", "list"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
