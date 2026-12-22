@@ -1,0 +1,78 @@
+# Installs the CRDs of the running version. A separate account, so that Kuiper itself can not change CRDs.
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Chart.Name }}-crds
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Chart.Name }}-crds
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+rules:
+  # create, list and watch can not be limited by name
+  - apiGroups: ["apiextensions.k8s.io"]
+    resources: ["customresourcedefinitions"]
+    verbs: ["create", "list", "watch"]
+  - apiGroups: ["apiextensions.k8s.io"]
+    resources: ["customresourcedefinitions"]
+    resourceNames:
+      - apps.kuiper.profidev.io
+      - ingressproviders.kuiper.profidev.io
+      - certproviders.kuiper.profidev.io
+      - dnsproviders.kuiper.profidev.io
+      - databaseproviders.kuiper.profidev.io
+      - storageproviders.kuiper.profidev.io
+      - secretproviders.kuiper.profidev.io
+      - oidcproviders.kuiper.profidev.io
+      - networkpolicyproviders.kuiper.profidev.io
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Chart.Name }}-crds
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ .Chart.Name }}-crds
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Chart.Name }}-crds
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Chart.Name }}-crds
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "0"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: {{ .Chart.Name }}-crds
+    spec:
+      serviceAccountName: {{ .Chart.Name }}-crds
+      restartPolicy: Never
+      containers:
+        - name: crds
+          image: ghcr.io/profiidev/kuiper/{{ .Chart.Name }}:v{{ .Chart.AppVersion }}
+          args: ["crds", "--apply"]
