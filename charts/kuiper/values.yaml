@@ -28,6 +28,9 @@ k8s:
   enabled: true
   # Registries reached via plain HTTP, comma separated
   insecureRegistries: ""
+  # Namespace of all apps; Kuiper gets workload and secret rights only there
+  appsNamespace: kuiper-apps
+  createAppsNamespace: true
 
 networkPolicy:
   enabled: true
