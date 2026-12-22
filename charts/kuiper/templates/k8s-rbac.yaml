@@ -86,6 +86,10 @@ rules:
   - apiGroups: [""]
     resources: ["pods", "pods/log", "events"]
     verbs: ["get", "list", "watch"]
+  # events on the apps, e.g. a rejected apply
+  - apiGroups: ["events.k8s.io"]
+    resources: ["events"]
+    verbs: ["create", "patch"]
   # objects of the providers
   - apiGroups: ["cert-manager.io"]
     resources: ["certificates"]
