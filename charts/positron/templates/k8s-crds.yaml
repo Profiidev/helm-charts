@@ -7,18 +7,14 @@ metadata:
   name: {{ .Chart.Name }}-crds
   namespace: {{ .Release.Namespace }}
   annotations:
-    helm.sh/hook: pre-install,pre-upgrade
-    helm.sh/hook-weight: "-5"
-    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    argocd.argoproj.io/sync-wave: "-2"
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
   name: {{ .Chart.Name }}-crds
   annotations:
-    helm.sh/hook: pre-install,pre-upgrade
-    helm.sh/hook-weight: "-5"
-    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    argocd.argoproj.io/sync-wave: "-2"
 rules:
   # create, list and watch can not be limited by name
   - apiGroups: ["apiextensions.k8s.io"]
@@ -40,9 +36,7 @@ kind: ClusterRoleBinding
 metadata:
   name: {{ .Chart.Name }}-crds
   annotations:
-    helm.sh/hook: pre-install,pre-upgrade
-    helm.sh/hook-weight: "-5"
-    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    argocd.argoproj.io/sync-wave: "-2"
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -55,12 +49,13 @@ subjects:
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: {{ .Chart.Name }}-crds
+  # A new name per version: every sync applies it, also self-heal and selective syncs, which
+  # skip hooks. Argo CD prunes the Job of the previous version.
+  name: {{ .Chart.Name }}-crds-{{ .Chart.AppVersion | replace "." "-" }}
   namespace: {{ .Release.Namespace }}
   annotations:
-    helm.sh/hook: pre-install,pre-upgrade
-    helm.sh/hook-weight: "0"
-    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    # before the Deployment of the new version starts
+    argocd.argoproj.io/sync-wave: "-1"
 spec:
   backoffLimit: 3
   template:
