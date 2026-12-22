@@ -100,7 +100,7 @@ rules:
     resources: ["externalsecrets"]
     verbs: ["get", "list", "watch", "create", "patch", "update", "delete"]
   - apiGroups: ["positron.profidev.io"]
-    resources: ["oauthclients", "oauthclientaccesses"]
+    resources: ["groups", "oauthclients", "oauthclientaccesses"]
     verbs: ["get", "list", "watch", "create", "patch", "update", "delete"]
   - apiGroups: ["traefik.io"]
     resources: ["middlewares", "tlsoptions"]
