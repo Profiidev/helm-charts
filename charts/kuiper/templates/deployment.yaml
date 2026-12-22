@@ -1,0 +1,110 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Chart.Name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  revisionHistoryLimit: 0
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      {{- if .Values.config }}
+      annotations:
+        checksum/env-config: {{ include (print $.Template.BasePath "/env-configmap.yaml") . | sha256sum }}
+      {{- end }}
+      labels:
+        app: {{ .Chart.Name }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- if .Values.k8s.enabled }}
+      serviceAccountName: {{ .Chart.Name }}
+      {{- end }}
+      containers:
+        - tty: true
+          envFrom:
+            {{- if .Values.config }}
+            - configMapRef:
+                name: {{ .Chart.Name }}-config
+            {{- end }}
+            - secretRef:
+                name: {{ .Chart.Name }}
+            {{- with .Values.extraEnvFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          {{- if or .Values.metrics.enabled .Values.k8s.enabled }}
+          env:
+            {{- if .Values.k8s.enabled }}
+            - name: K8S_ENABLED
+              value: "true"
+            {{- with .Values.k8s.insecureRegistries }}
+            - name: INSECURE_REGISTRIES
+              value: {{ . | quote }}
+            {{- end }}
+            {{- end }}
+            {{- if .Values.metrics.enabled }}
+            - name: METRICS_ENABLED
+              value: "true"
+            - name: METRICS_PORT
+              value: "8080"
+            - name: METRICS_NAME
+              value: "kuiper"
+            {{- end }}
+          {{- end }}
+          image: ghcr.io/profiidev/kuiper/{{ .Chart.Name }}:v{{ .Chart.AppVersion }}
+          imagePullPolicy: Always
+          name: {{ .Chart.Name }}
+          ports:
+            - containerPort: 8000
+              name: http
+            {{- if .Values.metrics.enabled }}
+            - containerPort: 8080
+              name: metrics
+            {{- end }}
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+            requests:
+              cpu: 200m
+              memory: 128Mi
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 0
+            periodSeconds: 1
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /api/ready
+              port: 8000
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 2
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      {{- with .Values.extraVolumes }}
+      volumes:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

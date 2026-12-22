@@ -1,0 +1,42 @@
+secret:
+  storeName: cluster-secret-store
+  path: apps/kuiper
+
+# Additional env sources, they override the keys of the secret above
+extraEnvFrom: []
+
+extraVolumes: []
+
+# Plain, non-secret env vars (KEY: value), rendered into a ConfigMap; keys of the secret override them
+config: {}
+
+podLabels: {}
+
+replicaCount: 1
+ingress:
+  className: traefik
+  annotations: {}
+  host: kuiper.profidev.io
+  tls:
+    - hosts:
+        - kuiper.profidev.io
+      secretName: cloudflare-cert
+
+# The operator for the kuiper.profidev.io resources. Kuiper creates and deletes namespaces,
+# workloads and secrets of apps in the whole cluster, so its admins can control every namespace.
+k8s:
+  enabled: true
+  # Registries reached via plain HTTP, comma separated
+  insecureRegistries: ""
+
+networkPolicy:
+  enabled: true
+  # Label of the Traefik pods that may reach Kuiper
+  ingressLabels:
+    app.kubernetes.io/name: rke2-traefik
+
+metrics:
+  enabled: false
+  serviceMonitor:
+    enabled: false
+    interval: 60s
