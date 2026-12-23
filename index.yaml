@@ -1259,6 +1259,16 @@ entries:
     version: 0.1.0
   positron:
   - apiVersion: v2
+    appVersion: 0.4.3
+    created: "2026-12-23T20:00:46.407553805Z"
+    description: A Personal Website.
+    digest: cd8f67449d079ca4dfb54278914a5a73aaa95b94dfc77d59061087490b32ec63
+    name: positron
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/positron-0.2.41/positron-0.2.41.tgz
+    version: 0.2.41
+  - apiVersion: v2
     appVersion: 0.4.2
     created: "2026-12-22T22:46:30.827022967Z"
     description: A Personal Website.
@@ -2043,4 +2053,4 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-v0.1.0/vault-auto-unseal-v0.1.0.tgz
     version: v0.1.0
-generated: "2026-12-23T16:55:03.147981321Z"
+generated: "2026-12-23T20:00:46.407881591Z"
