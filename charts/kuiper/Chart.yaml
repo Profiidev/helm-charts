@@ -3,4 +3,4 @@ name: kuiper
 description: Runs containers on Kubernetes and exposes them via HTTPS.
 type: application
 version: 0.2.0
-appVersion: 0.1.0
+appVersion: 0.1.1
