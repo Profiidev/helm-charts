@@ -42,3 +42,44 @@ metrics:
   serviceMonitor:
     enabled: false
     interval: 60s
+
+# The built-in image registry: Zot stores the images in S3, Kuiper issues the tokens it checks
+registry:
+  enabled: false
+  # Own host for the registry; empty serves it under /v2 of ingress.host
+  host: ""
+  tls: []
+  # Annotations of the registry Ingress, only with an own host
+  annotations: {}
+  # Secret store path with AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY for the bucket
+  secretPath: apps/kuiper-registry
+  s3:
+    # Secret in the release namespace with AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, e.g. one a
+    # GarageKey writes; replaces the ExternalSecret of secretPath
+    existingSecret: ""
+    # e.g. http://garage.garage.svc.cluster.local:3900, empty for AWS
+    endpoint: ""
+    region: us-east-1
+    bucket: kuiper-registry
+    rootDirectory: /zot
+    forcePathStyle: true
+    secure: true
+  # Images of the last deploys and of the last days the cleanup keeps
+  keepDeploys: 3
+  keepDays: 3
+  image: ghcr.io/project-zot/zot-minimal:v2.1.24@sha256:a28ce4b659c680e367de58595122805028b6d73b5487fb48c7219b46f6a82430
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 512Mi
+  # Extra egress rules of the registry pods, e.g. to an S3 service in the cluster:
+  # - toEndpoints:
+  #     - matchLabels:
+  #         k8s:io.kubernetes.pod.namespace: garage
+  #   toPorts:
+  #     - ports:
+  #         - port: "3900"
+  #           protocol: TCP
+  extraEgress: []

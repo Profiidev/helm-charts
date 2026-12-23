@@ -43,6 +43,22 @@ spec:
           env:
             - name: APPS_NAMESPACE
               value: {{ .Values.k8s.appsNamespace | quote }}
+            {{- if .Values.registry.enabled }}
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: REGISTRY_HOST
+              value: {{ .Values.registry.host | default .Values.ingress.host | quote }}
+            - name: REGISTRY_URL
+              value: "http://{{ .Chart.Name }}-registry.{{ .Release.Namespace }}.svc:5000"
+            - name: REGISTRY_DEPLOYMENT
+              value: "{{ .Chart.Name }}-registry"
+            - name: REGISTRY_KEEP_DEPLOYS
+              value: {{ .Values.registry.keepDeploys | quote }}
+            - name: REGISTRY_KEEP_DAYS
+              value: {{ .Values.registry.keepDays | quote }}
+            {{- end }}
             {{- with .Values.k8s.insecureRegistries }}
             - name: INSECURE_REGISTRIES
               value: {{ . | quote }}
