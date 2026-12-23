@@ -1208,6 +1208,16 @@ entries:
     version: 1.8.2
   kuiper:
   - apiVersion: v2
+    appVersion: 0.1.1
+    created: "2026-12-23T16:48:50.589655679Z"
+    description: Runs containers on Kubernetes and exposes them via HTTPS.
+    digest: 84f3d54be3d83c1ed6d072ecf9a16deb7c4002eb34692666b55088b093d9255e
+    name: kuiper
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/kuiper-0.1.3/kuiper-0.1.3.tgz
+    version: 0.1.3
+  - apiVersion: v2
     appVersion: 0.1.0
     created: "2026-12-22T23:04:06.069275137Z"
     description: Runs containers on Kubernetes and exposes them via HTTPS.
@@ -2023,4 +2033,4 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-v0.1.0/vault-auto-unseal-v0.1.0.tgz
     version: v0.1.0
-generated: "2026-12-22T23:04:06.069532887Z"
+generated: "2026-12-23T16:48:50.589865527Z"
