@@ -1,5 +1,7 @@
 {{- if .Values.registry.enabled }}
 {{- $name := printf "%s-registry" .Chart.Name }}
+{{- $secret := .Values.registry.s3.existingSecret | default $name }}
+{{- if not .Values.registry.s3.existingSecret }}
 ---
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
@@ -16,6 +18,7 @@ spec:
   dataFrom:
     - extract:
         key: {{ .Values.registry.secretPath }}
+{{- end }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -52,7 +55,7 @@ spec:
               value: "50"
           envFrom:
             - secretRef:
-                name: {{ $name }}
+                name: {{ $secret }}
           ports:
             - containerPort: 5000
               name: http

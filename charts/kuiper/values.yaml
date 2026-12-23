@@ -54,6 +54,10 @@ registry:
   # Secret store path with AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY for the bucket
   secretPath: apps/kuiper-registry
   s3:
+    # Secret in the release namespace with AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, e.g. one a
+    # GarageKey writes; replaces the ExternalSecret of secretPath
+    existingSecret: ""
+    # e.g. http://garage.garage.svc.cluster.local:3900, empty for AWS
     endpoint: ""
     region: us-east-1
     bucket: kuiper-registry
@@ -70,5 +74,12 @@ registry:
       memory: 64Mi
     limits:
       memory: 512Mi
-  # Extra egress rules of the registry pods, e.g. to an S3 service in the cluster
+  # Extra egress rules of the registry pods, e.g. to an S3 service in the cluster:
+  # - toEndpoints:
+  #     - matchLabels:
+  #         k8s:io.kubernetes.pod.namespace: garage
+  #   toPorts:
+  #     - ports:
+  #         - port: "3900"
+  #           protocol: TCP
   extraEgress: []
