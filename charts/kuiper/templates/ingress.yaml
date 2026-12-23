@@ -16,6 +16,16 @@ spec:
     - host: {{ .Values.ingress.host }}
       http:
         paths:
+          {{- if and .Values.registry.enabled (not .Values.registry.host) }}
+          # The registry API lives at /v2 of the host
+          - pathType: Prefix
+            path: "/v2"
+            backend:
+              service:
+                name: {{ .Chart.Name }}-registry
+                port:
+                  number: 5000
+          {{- end }}
           - pathType: Prefix
             path: "/"
             backend:

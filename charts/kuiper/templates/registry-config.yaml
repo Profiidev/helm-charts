@@ -1,0 +1,45 @@
+{{- if .Values.registry.enabled }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Chart.Name }}-registry-config
+  namespace: {{ .Release.Namespace }}
+data:
+  config.json: |
+    {
+      "distSpecVersion": "1.1.1",
+      "storage": {
+        "rootDirectory": "/var/lib/registry",
+        "dedupe": false,
+        "gc": true,
+        "gcDelay": "1h",
+        "gcInterval": "6h",
+        "storageDriver": {
+          "name": "s3",
+          "region": {{ .Values.registry.s3.region | quote }},
+          {{- with .Values.registry.s3.endpoint }}
+          "regionendpoint": {{ . | quote }},
+          {{- end }}
+          "bucket": {{ .Values.registry.s3.bucket | quote }},
+          "rootdirectory": {{ .Values.registry.s3.rootDirectory | quote }},
+          "forcepathstyle": {{ .Values.registry.s3.forcePathStyle }},
+          "secure": {{ .Values.registry.s3.secure }}
+        }
+      },
+      "http": {
+        "address": "0.0.0.0",
+        "port": "5000",
+        "compat": ["docker2s2"],
+        "auth": {
+          "bearer": {
+            "realm": "https://{{ .Values.ingress.host }}/api/registry/token",
+            "service": "kuiper-registry",
+            "cert": "/etc/zot/key/public.pem",
+            "issuer": "kuiper"
+          }
+        }
+      },
+      "log": { "level": "info" }
+    }
+{{- end }}

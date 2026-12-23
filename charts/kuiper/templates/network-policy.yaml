@@ -35,4 +35,55 @@ spec:
               protocol: TCP
     - toEntities:
         - kube-apiserver
+    {{- if .Values.registry.enabled }}
+    # lists, protects and deletes images
+    - toEndpoints:
+        - matchLabels:
+            app: {{ .Chart.Name }}-registry
+      toPorts:
+        - ports:
+            - port: "5000"
+              protocol: TCP
+    {{- end }}
+{{- if .Values.registry.enabled }}
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ .Chart.Name }}-registry
+  namespace: {{ .Release.Namespace }}
+spec:
+  endpointSelector:
+    matchLabels:
+      app: {{ .Chart.Name }}-registry
+  enableDefaultDeny:
+    ingress: false
+    egress: false
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            {{- toYaml .Values.networkPolicy.ingressLabels | nindent 12 }}
+        - matchLabels:
+            app: {{ .Chart.Name }}
+      toPorts:
+        - ports:
+            - port: "5000"
+              protocol: TCP
+  egress:
+    # S3
+    - toCIDRSet:
+        - cidr: 0.0.0.0/0
+          except:
+            - 10.0.0.0/8
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+    {{- with .Values.registry.extraEgress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+{{- end }}
 {{- end }}
