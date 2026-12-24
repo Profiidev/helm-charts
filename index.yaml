@@ -454,6 +454,16 @@ entries:
     version: 0.1.0
   hibernation:
   - apiVersion: v2
+    appVersion: 0.4.9
+    created: "2026-12-24T09:31:40.176589355Z"
+    description: A Nix Binary Cache
+    digest: 0c4cb9b432d97af8d63b6b9d01659f468dea4b9ac4a3d45e1b90fe754908716d
+    name: hibernation
+    type: application
+    urls:
+    - https://github.com/Profiidev/helm-charts/releases/download/hibernation-0.3.23/hibernation-0.3.23.tgz
+    version: 0.3.23
+  - apiVersion: v2
     appVersion: 0.4.8
     created: "2026-12-21T22:08:07.304576711Z"
     description: A Nix Binary Cache
@@ -2053,4 +2063,4 @@ entries:
     urls:
     - https://github.com/Profiidev/helm-charts/releases/download/vault-auto-unseal-v0.1.0/vault-auto-unseal-v0.1.0.tgz
     version: v0.1.0
-generated: "2026-12-23T20:00:46.407881591Z"
+generated: "2026-12-24T09:31:40.176903588Z"
