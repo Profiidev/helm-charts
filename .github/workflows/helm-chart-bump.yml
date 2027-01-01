@@ -14,13 +14,13 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     steps:
-      - uses: profiidev/gluon@d715c4a8bd804db764307ad041e73c1c60ec7382 # v0
+      - uses: profiidev/gluon@8b1f9f7999880d9ce827944899f971d2a9d781ba # v0
         id: gluon
         if: env.HAS_COMMIT_BOT_KEY != 'true'
         with:
           url: https://gluon.profidev.io
       # Fallback while the broker is down: re-add the COMMIT_BOT_PRIVATE_KEY secret.
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         id: app-token
         if: env.HAS_COMMIT_BOT_KEY == 'true'
         with:
@@ -54,7 +54,7 @@ jobs:
           echo "CHART_VERSION=$NEW_CHART_VERSION" >> $GITHUB_OUTPUT
 
       - name: Create PR
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8
         with:
           token: ${{ steps.gluon.outputs.token || steps.app-token.outputs.token }}
           commit-message: "Bump chart version for ${{ github.event.client_payload.chart_name }} to ${{ steps.bump_chart.outputs.CHART_VERSION }}"
